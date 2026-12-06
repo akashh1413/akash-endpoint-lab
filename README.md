@@ -37,7 +37,7 @@ simulations/windows-sim.ps1           benign simulations S1, S6-S8 + cleanup
 3. Start the AI stack:
    ```bash
    cd ~/akash-endpoint-lab/soar
-   docker compose --profile llm up -d --build   # or: docker compose up -d --build  (AI_MODE=rules)
+   docker compose --profile llm up -d --build   # or: docker compose up -d --build 
    docker compose ps
    docker compose logs -f triage runner
    ```
@@ -51,16 +51,6 @@ simulations/windows-sim.ps1           benign simulations S1, S6-S8 + cleanup
    docker compose exec runner python /app/runner.py rollback <id> --by akash
    tail -n 20 data/audit.jsonl
    ```
-7. Reset the lab: `./simulations/linux-sim.sh cleanup` and `.\windows-sim.ps1 cleanup`.
 
-## Safety
-
-No malware is used. All simulations are benign and reversible. The LLM cannot run commands;
-only `runner` can act, only through `akash-ar.py`, only with the four allowlisted actions,
-and never against protected IPs (10.10.50.1, 10.10.50.10) or users (root, akash, wazuh).
-
-## Open-source tools acknowledged
-
-Wazuh, Sysmon (Microsoft Sysinternals), SwiftOnSecurity sysmon-config, auditd, chrony,
 Docker, Ollama, Qwen2.5 model, Python, Oracle VirtualBox, Ubuntu.
 Generative AI (Claude) was used to plan lab steps and draft scripts; all builds and tests were done by me.
