@@ -63,4 +63,4 @@ and never against protected IPs (10.10.50.1, 10.10.50.10) or users (root, akash,
 
 Wazuh, Sysmon (Microsoft Sysinternals), SwiftOnSecurity sysmon-config, auditd, chrony,
 Docker, Ollama, Qwen2.5 model, Python, Oracle VirtualBox, Ubuntu.
-Generative AI (Claude) was used to plan lab steps and draft scripts; all builds and tests were done by me.
+
