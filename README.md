@@ -34,17 +34,33 @@ simulations/windows-sim.ps1           benign simulations S1, S6-S8 + cleanup
    sudo /var/ossec/bin/agent_control -l        # both agents Active
    chronyc clients                              # 10.10.50.20 and 10.10.50.30 listed
    ```
-
-3. Run the simulations (see the guide): Windows `.\windows-sim.ps1 s1`, `s6`, `s7`, `s8`;
+3. Start the AI stack:
+   ```bash
+   cd ~/akash-endpoint-lab/soar
+   docker compose --profile llm up -d --build   # or: docker compose up -d --build  (AI_MODE=rules)
+   docker compose ps
+   docker compose logs -f triage runner
+   ```
+4. Run the simulations (see the guide): Windows `.\windows-sim.ps1 s1`, `s6`, `s7`, `s8`;
    Linux `./linux-sim.sh s2` (as akash_test), `s3`, `s4`, `s5`.
-4. Watch alerts in Wazuh: Threat Hunting -> filter `rule.groups: akash_lab`.
-5. Review and approve actions:
+5. Watch alerts in Wazuh: Threat Hunting -> filter `rule.groups: akash_lab`.
+6. Review and approve actions:
    ```bash
    docker compose exec runner python /app/runner.py list
    docker compose exec runner python /app/runner.py approve <id> --by akash
    docker compose exec runner python /app/runner.py rollback <id> --by akash
    tail -n 20 data/audit.jsonl
    ```
+7. Reset the lab: `./simulations/linux-sim.sh cleanup` and `.\windows-sim.ps1 cleanup`.
 
+## Safety
+
+No malware is used. All simulations are benign and reversible. The LLM cannot run commands;
+only `runner` can act, only through `akash-ar.py`, only with the four allowlisted actions,
+and never against protected IPs (10.10.50.1, 10.10.50.10) or users (root, akash, wazuh).
+
+## Open-source tools acknowledged
+
+Wazuh, Sysmon (Microsoft Sysinternals), SwiftOnSecurity sysmon-config, auditd, chrony,
 Docker, Ollama, Qwen2.5 model, Python, Oracle VirtualBox, Ubuntu.
 Generative AI (Claude) was used to plan lab steps and draft scripts; all builds and tests were done by me.
