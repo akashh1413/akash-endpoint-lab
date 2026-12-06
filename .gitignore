@@ -1,0 +1,6 @@
+soar/.env
+soar/secrets/*.txt
+soar/data/*
+!soar/data/.gitkeep
+*.tar
+wazuh-passwords.txt
